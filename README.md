@@ -2,6 +2,8 @@
 
 Full-stack web application for **شركة شريك الأعمال لتقنية المعلومات (Business Partner)** — converted from a single-file HTML SPA to a production-ready Laravel API + React SPA stack.
 
+Live Demo "https://bp-eg.com/"
+
 ## 📐 Architecture
 
 ```
