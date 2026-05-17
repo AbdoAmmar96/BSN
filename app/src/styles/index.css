@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core palette */
+  --p: #5C15CC;
+  --p-deep: #3A0B85;
+  --p-mid: #4A11AB;
+  --p-soft: #7634D9;
+  --o: #F15A24;
+  --o-deep: #C73E0F;
+  --o-soft: #FF7A48;
+  --t: #65C8D0;
+  --t-deep: #3FA4AC;
+  --t-soft: #8DDEE5;
+  --ink: #0F0830;
+  --w: #FFFFFF;
+  --cream: #FFF6EE;
+  --paper: #FAF3FF;
+
+  /* Type */
+  --f-display: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  --f-body: 'Tajawal', system-ui, sans-serif;
+  --f-latin: 'Archivo Black', 'Cairo', sans-serif;
+  --f-highlight: 'Rakkas', 'Reem Kufi Fun', 'Cairo', sans-serif;
+  --f-mono: 'Space Mono', monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: 24px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+
+  /* Type scale */
+  --fs-h1: clamp(34px, 4.6vw, 64px);
+  --fs-h1-inner: clamp(30px, 4.0vw, 54px);
+  --fs-h2: clamp(26px, 3.4vw, 48px);
+  --fs-h3: clamp(20px, 2.2vw, 26px);
+  --fs-body: 15.5px;
+  --fs-lede: clamp(15px, 1.15vw, 17.5px);
+  --fs-small: 13.5px;
+  --fs-eyebrow: 11.5px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-back: cubic-bezier(.34,1.56,.64,1);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--f-body);
+  font-weight: 500;
+  font-size: var(--fs-body);
+  color: var(--w);
+  background: var(--p);
+  line-height: 1.65;
+  margin: 0;
+  direction: rtl;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(circle at 92% 8%, rgba(241,90,36,0.10) 0%, transparent 28%),
+    radial-gradient(circle at 8% 92%, rgba(101,200,208,0.09) 0%, transparent 32%);
+}
+
+::selection { background: var(--o); color: var(--w); }
+
+.latin { font-family: var(--f-latin); letter-spacing: -0.02em; }
+.mono { font-family: var(--f-mono); }
+.highlight-font { font-family: var(--f-highlight); }
+
+@layer components {
+  /* Brutalist button */
+  .btn-brutal {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 font-bold rounded-xl border-[2.5px] border-brand-ink shadow-brutal transition-all;
+  }
+  .btn-brutal:hover {
+    @apply -translate-x-1 -translate-y-1 shadow-brutal-lg;
+  }
+
+  .btn-primary {
+    @apply btn-brutal bg-brand-orange text-white;
+  }
+  .btn-ghost {
+    @apply btn-brutal bg-white text-brand-ink;
+  }
+  .btn-dark {
+    @apply btn-brutal bg-brand-ink text-white border-white;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white text-brand-ink border-[2.5px] border-brand-ink rounded-2xl shadow-brutal-orange p-6;
+  }
+
+  /* Form field */
+  .field {
+    @apply w-full px-4 py-3 bg-white text-brand-ink border-[2.5px] border-brand-ink rounded-xl font-medium placeholder:text-gray-400 focus:outline-none focus:shadow-brutal focus:-translate-x-0.5 focus:-translate-y-0.5 transition-all;
+  }
+
+  .label {
+    @apply block text-sm font-bold text-brand-ink mb-1.5;
+  }
+
+  /* Eyebrow — مطابق للـ HTML */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--f-mono);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 100px;
+    background: transparent;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  .h-display {
+    font-family: var(--f-display);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+  }
+  .h-section {
+    font-family: var(--f-display);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    font-size: var(--fs-h2);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 8, 48, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--p);
+  border-radius: 100px;
+  border: 2px solid var(--p-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--o);
+}

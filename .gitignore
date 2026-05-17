@@ -1,0 +1,15 @@
+# Local backup of original partial API snapshot — kept locally, not committed
+api-original-snapshot/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
